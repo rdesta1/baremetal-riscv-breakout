@@ -23,16 +23,25 @@ A bare-metal Breakout game written in C for the **DTEK-V** RISC-V platform (KTH 
 
 ## How to Run
 
-Build `src/main.bin` (requires `riscv32-unknown-elf-gcc`):
+### Option A: Browser Emulator (No Hardware Required)
 
-```bash
-cd src
-make
-```
-
-- **Browser emulator**: Open [dtekv.fritiof.dev](https://dtekv.fritiof.dev/) and load `src/main.bin`.
-- **DTEK-V hardware**: Connect via USB and VGA (use a powered **VGA-to-HDMI** adapter if your monitor only has HDMI), then run:
+- **Requirements**: RISC-V cross compiler (`riscv32-unknown-elf-gcc`)
+- **Steps**:
   ```bash
+  cd src
+  make
+  ```
+  Open [dtekv.fritiof.dev](https://dtekv.fritiof.dev/) and load `src/main.bin`.
+
+### Option B: DTEK-V Hardware
+
+- **Requirements**:
+  - RISC-V cross compiler (`riscv32-unknown-elf-gcc`), USB/JTAG drivers, and `dtekv-run`
+  - DTEK-V board, USB cable, and VGA cable (or a powered **VGA-to-HDMI** converter for HDMI monitors; HDMI-to-VGA will not work)
+- **Steps**:
+  ```bash
+  cd src
+  make
   dtekv-run main.bin
   ```
 
